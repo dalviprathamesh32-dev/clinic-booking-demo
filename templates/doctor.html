@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block meta_description %}{{ doctor.name }} ({{ doctor.credential }}) — Standalone dentist portfolio for {{ clinic.name }} ({{ clinic.label }}).{% endblock %}
+{% block title %}{{ doctor.name }}, {{ doctor.credential }} — {{ clinic.name }} ({{ clinic.label }}){% endblock %}
+{% block body_class %}page-doctor{% endblock %}
+
+{% block header %}
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <div class="brand brand-static" aria-label="{{ clinic.name }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="mark-svg" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.5 8.8c0-2.4 1.8-4 3.8-4 .9 0 1.2.4 1.7.4s.8-.4 1.7-.4c2 0 3.8 1.6 3.8 4 0 2.6-1.2 4.5-1.7 7.7-.3 1.7-.8 4-1.8 4-1 0-1.2-2.2-1.5-3.9-.1-.7-.3-1-.5-1s-.4.3-.5 1c-.3 1.7-.5 3.9-1.5 3.9-1 0-1.5-2.3-1.8-4-.5-3.2-1.7-5.1-1.7-7.7z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{{ clinic.short_name }}</span>
+        <span class="brand-sub">{{ doctor.name }}, {{ doctor.credential }}</span>
+      </span>
+    </div>
+    <nav class="header-nav" aria-label="Portfolio sections">
+      <a href="#about" class="nav-link hide-mobile">About</a>
+      <a href="#qualifications" class="nav-link hide-mobile">Qualifications</a>
+      <a href="#services" class="nav-link hide-mobile">Services</a>
+      <a href="#timings" class="nav-link hide-mobile">Timings</a>
+      <a href="#reviews" class="nav-link hide-mobile">Reviews</a>
+      <a href="/" data-replace-nav class="header-link">&larr; Clinic Website</a>
+    </nav>
+  </div>
+</header>
+<nav class="mobile-subnav" aria-label="Portfolio quick links">
+  <a href="#about" class="subnav-pill">About</a>
+  <a href="#qualifications" class="subnav-pill">Qualifications</a>
+  <a href="#services" class="subnav-pill">Services</a>
+  <a href="#timings" class="subnav-pill">Timings</a>
+  <a href="#reviews" class="subnav-pill">Reviews</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Standalone Doctor Hero -->
+<section class="doctor-hero">
+  <div class="doctor-hero-copy">
+    <div class="eyebrow-pill">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>Dentist Profile &middot; {{ clinic.label }}</span>
+    </div>
+    <h1 class="hero-title">{{ doctor.name }}, <span class="title-credential">{{ doctor.credential }}</span></h1>
+    <p class="doctor-role">{{ doctor.title }} &middot; {{ clinic.name }}</p>
+    <p class="hero-copy">{{ doctor.intro_short }}</p>
+
+    <div class="hero-cta-row">
+      <a
+        href="{{ whatsapp_enquiry_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-lg"
+      >
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>WhatsApp Enquiry</span>
+      </a>
+      <a href="#services" class="btn btn-secondary btn-lg">Explore Services</a>
+      <a href="/" data-replace-nav class="btn btn-secondary btn-lg">&larr; Clinic Website</a>
+    </div>
+
+    <p class="micro-note">WhatsApp button uses a demo placeholder number only.</p>
+  </div>
+
+  <div class="doctor-hero-card">
+    <div class="crest-card">
+      <div class="crest-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 260 220" fill="none">
+          <circle cx="215" cy="40" r="88" fill="#3b82c4" fill-opacity="0.08"/>
+          <circle cx="38" cy="186" r="70" fill="#1b3b6f" fill-opacity="0.06"/>
+          <path d="M40 164c42-22 108-22 180-2" stroke="#1b3b6f" stroke-opacity="0.14" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M62 178c34-16 86-16 138-2" stroke="#3b82c4" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="initials-avatar avatar-xl" aria-label="{{ doctor.name }} initials avatar">
+        <span>{{ doctor.avatar_initials }}</span>
+      </div>
+      <div class="crest-meta">
+        <strong>{{ doctor.name }}, {{ doctor.credential }}</strong>
+        <span>{{ clinic.name }}</span>
+      </div>
+      <div class="crest-divider"></div>
+      <div class="crest-langs">
+        <span class="mini-label">Languages</span>
+        <div class="pill-wrap">
+          {% for lang in doctor.languages %}
+          <span class="soft-chip">{{ lang }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="crest-rating">
+        <span class="star-row" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="sample-pill">{{ sample_rating.score }} &middot; {{ sample_rating.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">About the Studio</p>
+    <h2 class="section-title">Calm care built around clear communication</h2>
+  </div>
+
+  <div class="about-layout">
+    <div class="card about-copy-card">
+      {% for para in doctor.about_paragraphs %}
+      <p class="body-copy">{{ para }}</p>
+      {% endfor %}
+
+      <div class="focus-block">
+        <span class="mini-label">Areas of Focus</span>
+        <div class="pill-wrap">
+          {% for area in doctor.focus_areas %}
+          <span class="outline-chip">{{ area }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card illustration-card" aria-hidden="true">
+      <svg viewBox="0 0 280 210" class="clinic-illustration" fill="none">
+        <rect x="16" y="18" width="248" height="174" rx="22" fill="#edf2f9"/>
+        <rect x="44" y="54" width="192" height="114" rx="16" fill="#ffffff" stroke="#dde5f0" stroke-width="1.5"/>
+        <circle cx="140" cy="96" r="34" fill="#eaf2fc"/>
+        <path d="M126 90c0-8 6-13.5 12.5-13.5 2.8 0 4 1.2 5.5 1.2s2.7-1.2 5.5-1.2c6.5 0 12.5 5.5 12.5 13.5 0 8.5-3.8 14.8-5.6 25.4-.9 5.5-2.6 13-5.8 13-3.2 0-3.8-7.1-4.8-12.5-.5-2.3-1-3.3-1.8-3.3s-1.3 1-1.8 3.3c-1 5.4-1.6 12.5-4.8 12.5-3.2 0-4.9-7.5-5.8-13-1.8-10.6-5.6-16.9-5.6-25.4z" transform="translate(-4 -4)" fill="#ffffff" stroke="#1b3b6f" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M98 66l3-8 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#b88635" fill-opacity="0.75"/>
+        <circle cx="192" cy="70" r="4" fill="#3b82c4" fill-opacity="0.6"/>
+        <line x1="88" y1="146" x2="192" y2="146" stroke="#dde5f0" stroke-width="2" stroke-linecap="round"/>
+        <line x1="112" y1="154" x2="168" y2="154" stroke="#dde5f0" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p class="illustration-caption">Single-chair studio designed for quiet, unhurried visits</p>
+    </div>
+  </div>
+
+  <div class="principles-grid">
+    {% for item in doctor.care_principles %}
+    <article class="card principle-card">
+      <span class="principle-num">{{ loop.index }}</span>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Qualifications -->
+<section id="qualifications" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">Qualifications</p>
+    <h2 class="section-title">Training &amp; clinical focus</h2>
+  </div>
+  <div class="qualifications-grid">
+    {% for q in doctor.qualifications %}
+    <article class="card qualification-card">
+      <span class="degree-badge">{{ q.degree }}</span>
+      <h3>{{ q.title }}</h3>
+      <p>{{ q.note }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">Dental Services</p>
+    <h2 class="section-title">Treatments with clear timings &amp; indicative fees</h2>
+  </div>
+  <div class="treatments-grid">
+    {% for t in treatments %}
+    <article class="card treatment-card">
+      <div class="treatment-top">
+        <span class="category-chip">{{ t.category }}</span>
+        <span class="duration-chip">{{ t.duration_min }} min</span>
+      </div>
+      <h3 class="treatment-name">{{ t.name }}</h3>
+      <p class="treatment-desc">{{ t.short_description }}</p>
+      <div class="treatment-footer">
+        <strong class="treatment-fee">{{ clinic.currency_symbol }}{{ "{:,}".format(t.fee_inr) }}</strong>
+        <a
+          href="{{ t.whatsapp_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-inline-link"
+        >Enquire on WhatsApp &rarr;</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Timings & Location -->
+<section id="timings" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">Clinic Hours &amp; Location</p>
+    <h2 class="section-title">Visit {{ clinic.name }}</h2>
+  </div>
+  <div class="info-grid">
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <h3>OPD Timings</h3>
+        <p class="info-strong">{{ timings.days_label }}</p>
+        <ul class="session-list">
+          {% for s in timings.sessions %}
+          <li><span>{{ s.label }}</span><strong>{{ s.display }}</strong></li>
+          {% endfor %}
+        </ul>
+        <p class="muted-small">{{ timings.closed_day_label }}</p>
+      </div>
+    </article>
+
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p class="info-strong">{{ clinic.address }}</p>
+        <p class="muted-small">{{ clinic.address_note }}</p>
+        <a href="{{ clinic.maps_url }}" target="_blank" rel="noopener noreferrer" class="text-link">Open in Google Maps &rarr;</a>
+      </div>
+    </article>
+
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div>
+        <h3>Enquiry Contact</h3>
+        <p class="info-strong">{{ clinic.phone_display }}</p>
+        <p class="muted-small">Demo placeholder number only.</p>
+        <a href="{{ whatsapp_enquiry_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm mt-sm">WhatsApp Enquiry</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Sample Reviews -->
+<section id="reviews" class="section-block">
+  <div class="section-head section-head-row">
+    <div>
+      <p class="eyebrow">Sample Reviews</p>
+      <h2 class="section-title">What visits feel like</h2>
+    </div>
+    <div class="rating-summary">
+      <span class="star-row" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <strong>{{ sample_rating.score }} / 5</strong>
+      <span class="sample-pill">{{ sample_rating.label }}</span>
+    </div>
+  </div>
+  <p class="muted-small section-note">{{ sample_rating.note }}</p>
+
+  <div class="reviews-grid">
+    {% for r in sample_reviews %}
+    <article class="card review-card">
+      <div class="review-top">
+        <span class="sample-pill">{{ r.label }}</span>
+        <span class="review-stars" aria-label="{{ r.rating }} out of 5 sample rating">
+          &#9733;&#9733;&#9733;&#9733;&#9733; <em>(Sample)</em>
+        </span>
+      </div>
+      <p class="review-quote">&ldquo;{{ r.quote }}&rdquo;</p>
+      <div class="review-meta">
+        <strong>{{ r.author }}</strong>
+        <span>{{ r.treatment }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Closing WhatsApp CTA -->
+<section class="section-block">
+  <div class="card enquiry-strip">
+    <div>
+      <p class="eyebrow">Have a Question?</p>
+      <h2>Send a quick enquiry on WhatsApp</h2>
+      <p class="muted-small">Uses a safe demo placeholder number — no real message is sent to any clinic.</p>
+    </div>
+    <a
+      href="{{ whatsapp_enquiry_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-whatsapp btn-lg"
+    >WhatsApp Enquiry &rarr;</a>
+  </div>
+</section>
+{% endblock %}

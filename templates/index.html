@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+
+{% block meta_description %}{{ clinic.name }} ({{ clinic.label }}) — {{ clinic.tagline }}{% endblock %}
+{% block title %}{{ clinic.name }} ({{ clinic.label }}) — Book a Dental Appointment{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block body_attrs %} data-min-date="{{ min_date }}" data-max-date="{{ max_date }}" data-timezone="{{ clinic.timezone }}" data-currency="{{ clinic.currency_symbol }}"{% endblock %}
+
+{% block header %}
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="{{ clinic.name }} home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="mark-svg" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.5 8.8c0-2.4 1.8-4 3.8-4 .9 0 1.2.4 1.7.4s.8-.4 1.7-.4c2 0 3.8 1.6 3.8 4 0 2.6-1.2 4.5-1.7 7.7-.3 1.7-.8 4-1.8 4-1 0-1.2-2.2-1.5-3.9-.1-.7-.3-1-.5-1s-.4.3-.5 1c-.3 1.7-.5 3.9-1.5 3.9-1 0-1.5-2.3-1.8-4-.5-3.2-1.7-5.1-1.7-7.7z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{{ clinic.short_name }}</span>
+        <span class="brand-sub">{{ clinic.label }}</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#treatments" class="nav-link hide-mobile">Treatments</a>
+      <a href="#doctor-intro" class="nav-link hide-mobile">{{ doctor.name }}</a>
+      <a href="#timings" class="nav-link hide-mobile">Timings</a>
+      <a href="/track" class="header-link">Track</a>
+      <a href="/admin" class="header-link">Admin</a>
+    </nav>
+  </div>
+</header>
+<nav class="mobile-subnav" aria-label="Quick section links">
+  <a href="#booking-flow" class="subnav-pill subnav-pill-primary">Book</a>
+  <a href="#treatments" class="subnav-pill">Treatments</a>
+  <a href="#doctor-intro" class="subnav-pill">{{ doctor.name }}</a>
+  <a href="#timings" class="subnav-pill">Timings</a>
+  <a href="#reviews" class="subnav-pill">Reviews</a>
+  <a href="/doctor" data-replace-nav class="subnav-pill">Doctor Profile &rarr;</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section id="hero-section" class="hero-split">
+  <div>
+    <div class="eyebrow-pill">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>Single-Chair Dental Studio &middot; {{ timings.days_label }}</span>
+    </div>
+    <h1 class="hero-title">{{ clinic.hero_title }}</h1>
+    <p class="hero-copy">{{ clinic.hero_subtitle }}</p>
+
+    <div class="hero-cta-row">
+      <a href="#booking-flow" class="btn btn-primary btn-lg">
+        <span>Book Appointment</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a
+        href="{{ whatsapp_enquiry_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-lg"
+      >
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>WhatsApp Enquiry</span>
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <span class="trust-item">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Duration-aware slots</span>
+      </span>
+      <span class="trust-item">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Overlap-safe chair</span>
+      </span>
+      <span class="trust-item">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp summary</span>
+      </span>
+    </div>
+  </div>
+
+  <div>
+    <div class="crest-card">
+      <div class="crest-bg-art" aria-hidden="true">
+        <svg viewBox="0 0 260 220" fill="none">
+          <circle cx="215" cy="40" r="88" fill="#3b82c4" fill-opacity="0.08"/>
+          <circle cx="38" cy="186" r="70" fill="#1b3b6f" fill-opacity="0.06"/>
+        </svg>
+      </div>
+      <div class="initials-avatar avatar-xl" aria-label="{{ doctor.name }} initials avatar">
+        <span>{{ doctor.avatar_initials }}</span>
+      </div>
+      <div class="crest-meta">
+        <strong>{{ doctor.name }}, {{ doctor.credential }}</strong>
+        <span>{{ doctor.title }}</span>
+      </div>
+      <div class="crest-hours">
+        {% for s in timings.sessions %}
+        <div class="crest-hour-row">
+          <span>{{ s.short_label }}</span>
+          <strong>{{ s.display }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="crest-rating">
+        <span class="star-row" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="sample-pill">{{ sample_rating.score }} &middot; {{ sample_rating.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compact Doctor Intro Strip -->
+<section id="doctor-intro" class="section-block">
+  <div class="card doctor-strip">
+    <div class="doctor-strip-left">
+      <div class="initials-avatar avatar-md" aria-hidden="true">
+        <span>{{ doctor.avatar_initials }}</span>
+      </div>
+      <div>
+        <p class="eyebrow">Meet Your Dentist</p>
+        <h2>{{ doctor.name }}, {{ doctor.credential }}</h2>
+        <p>{{ doctor.intro_short }}</p>
+      </div>
+    </div>
+    <a href="/doctor" data-replace-nav class="btn btn-secondary">View Doctor Profile &rarr;</a>
+  </div>
+</section>
+
+<!-- Treatments Catalog -->
+<section id="treatments" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">Treatments</p>
+    <h2 class="section-title">Clear durations &amp; indicative fees</h2>
+  </div>
+  <div class="chip-row" id="category-filters" role="group" aria-label="Filter treatments">
+    <button type="button" class="filter-chip active" data-category="all">All</button>
+    {% for cat in categories %}
+    <button type="button" class="filter-chip" data-category="{{ cat }}">{{ cat }}</button>
+    {% endfor %}
+  </div>
+  <div class="treatments-grid" id="treatments-overview">
+    {% for t in treatments %}
+    <article class="card treatment-card" data-category="{{ t.category }}">
+      <div class="treatment-top">
+        <span class="category-chip">{{ t.category }}</span>
+        <span class="duration-chip">{{ t.duration_min }} min</span>
+      </div>
+      <h3 class="treatment-name">{{ t.name }}</h3>
+      <p class="treatment-desc">{{ t.short_description }}</p>
+      <div class="treatment-footer">
+        <strong class="treatment-fee">{{ clinic.currency_symbol }}{{ "{:,}".format(t.fee_inr) }}</strong>
+        <button type="button" class="btn btn-primary btn-xs js-pick-treatment" data-treatment-id="{{ t.id }}">
+          Book Slot &rarr;
+        </button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Inline 3-Step Booking -->
+<section id="booking-flow" class="section-block" aria-label="Appointment booking flow">
+  <div class="section-head">
+    <p class="eyebrow">Single-Chair Scheduling</p>
+    <h2 class="section-title">Book in 3 quick steps</h2>
+  </div>
+
+  <ol class="stepper" id="booking-stepper" aria-label="Booking progress">
+    <li class="stepper-item active" data-step="1">
+      <span class="stepper-circle" aria-hidden="true">1</span>
+      <span class="stepper-label">Treatment</span>
+    </li>
+    <li class="stepper-line" aria-hidden="true"><span class="stepper-fill" id="stepper-fill-1"></span></li>
+    <li class="stepper-item" data-step="2">
+      <span class="stepper-circle" aria-hidden="true">2</span>
+      <span class="stepper-label">Date &amp; Time</span>
+    </li>
+    <li class="stepper-line" aria-hidden="true"><span class="stepper-fill" id="stepper-fill-2"></span></li>
+    <li class="stepper-item" data-step="3">
+      <span class="stepper-circle" aria-hidden="true">3</span>
+      <span class="stepper-label">Details</span>
+    </li>
+  </ol>
+
+  <div id="booking-steps">
+    <!-- Step 1 -->
+    <article id="step-treatment" class="card step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <div>
+          <h2>Choose Treatment</h2>
+          <p class="step-subtitle">Available slots adjust automatically to fit the treatment duration and sanitization buffer.</p>
+        </div>
+      </div>
+      <div id="services-list" class="service-select-grid" aria-live="polite">
+        {% for t in treatments %}
+        <button
+          type="button"
+          class="service-option"
+          data-treatment-id="{{ t.id }}"
+          data-treatment-name="{{ t.name }}"
+          data-duration="{{ t.duration_min }}"
+          data-fee="{{ t.fee_inr }}"
+        >
+          <span>
+            <span class="service-opt-title">{{ t.name }}</span>
+            <span class="service-opt-desc">{{ t.short_description }}</span>
+          </span>
+          <span class="service-opt-right">
+            <span class="service-opt-fee">{{ clinic.currency_symbol }}{{ "{:,}".format(t.fee_inr) }}</span>
+            <span class="service-opt-dur">{{ t.duration_min }} min</span>
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+    </article>
+
+    <!-- Step 2 -->
+    <article id="step-datetime" class="card step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <div>
+          <h2>Pick Date &amp; Time</h2>
+          <p class="step-subtitle" id="slot-helper">Select a treatment above to view Morning &amp; Evening open slots (IST).</p>
+        </div>
+      </div>
+
+      <div class="date-controls">
+        <div class="quick-dates" id="quick-dates" aria-label="Quick dates"></div>
+        <div>
+          <label for="booking-date" class="field-label">More dates</label>
+          <input
+            type="date"
+            id="booking-date"
+            class="input input-compact"
+            value="{{ min_date }}"
+            min="{{ min_date }}"
+            max="{{ max_date }}"
+          >
+        </div>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><span class="dot dot-open"></span>Available</span>
+        <span class="legend-item"><span class="dot dot-selected"></span>Selected</span>
+        <span class="legend-item"><span class="dot dot-booked"></span>Unavailable</span>
+      </div>
+
+      <div id="slots-container" class="slots-groups" aria-live="polite">
+        <div class="empty-state">Choose a treatment in Step 1 to see open Morning &amp; Evening slots.</div>
+      </div>
+    </article>
+
+    <!-- Step 3: STRICTLY Name & Phone ONLY -->
+    <article id="step-details" class="card step-card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <div>
+          <h2>Your Details</h2>
+          <p class="step-subtitle">Name and phone only — use fake demo details (e.g. 9000012345). Max {{ rules.max_active_per_phone }} active appointments per phone.</p>
+        </div>
+      </div>
+
+      <div id="selection-summary" class="selection-ticket hidden" aria-live="polite">
+        <div class="ticket-main">
+          <span class="ticket-label">Selected Appointment</span>
+          <strong id="ticket-service"></strong>
+          <span id="ticket-datetime" class="ticket-meta"></span>
+        </div>
+        <div class="ticket-right">
+          <strong id="ticket-price" class="ticket-price"></strong>
+          <a href="#step-datetime" class="ticket-change">Change</a>
+        </div>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="patient-name" class="field-label">Full Name *</label>
+            <input
+              type="text"
+              id="patient-name"
+              name="patient_name"
+              class="input"
+              placeholder="e.g. Asha Demo"
+              minlength="2"
+              maxlength="80"
+              required
+              autocomplete="name"
+            >
+          </div>
+          <div class="field">
+            <label for="patient-phone" class="field-label">Phone Number *</label>
+            <input
+              type="tel"
+              id="patient-phone"
+              name="patient_phone"
+              class="input"
+              placeholder="e.g. 9000012345"
+              inputmode="tel"
+              maxlength="20"
+              required
+              autocomplete="tel"
+            >
+          </div>
+        </div>
+
+        <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-lg btn-block">
+          <span id="submit-btn-text">Confirm Appointment</span>
+          <span id="submit-spinner" class="spinner hidden" aria-hidden="true"></span>
+        </button>
+        <p class="micro-note">
+          Phone numbers are masked across tracking and admin views. After confirming, you receive a pre-filled demo WhatsApp summary button and private tracking link.
+        </p>
+      </form>
+    </article>
+  </div>
+
+  <!-- Confirmation Pass -->
+  <article id="confirmation-card" class="card confirmation-card hidden" aria-live="polite">
+    <div class="confirm-badge" aria-hidden="true">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="eyebrow">Appointment Reserved &middot; Demo</p>
+    <h2 class="confirm-title">You&rsquo;re all set!</h2>
+
+    <div class="ref-pill">
+      <span class="ref-label">Ref</span>
+      <strong id="confirm-ref-code"></strong>
+      <button type="button" id="copy-ref-btn" class="copy-btn">Copy</button>
+    </div>
+
+    <div class="pass-divider" aria-hidden="true">
+      <span class="notch notch-l"></span>
+      <span class="dash-line"></span>
+      <span class="notch notch-r"></span>
+    </div>
+
+    <dl class="summary-list" id="confirm-details"></dl>
+
+    <div class="confirm-actions">
+      <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg btn-block">
+        Send Summary on WhatsApp
+      </a>
+      <a id="track-link" href="/track" class="btn btn-primary btn-block">Track / Cancel Status &rarr;</a>
+      <button type="button" id="book-another-btn" class="btn btn-secondary btn-block">Book Another Appointment</button>
+    </div>
+  </article>
+</section>
+
+<!-- Timings & Location -->
+<section id="timings" class="section-block">
+  <div class="section-head">
+    <p class="eyebrow">Clinic Info</p>
+    <h2 class="section-title">Split morning &amp; evening hours</h2>
+  </div>
+  <div class="info-grid">
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <h3>OPD Timings</h3>
+        <p class="info-strong">{{ timings.days_label }}</p>
+        <ul class="session-list">
+          {% for s in timings.sessions %}
+          <li><span>{{ s.label }}</span><strong>{{ s.display }}</strong></li>
+          {% endfor %}
+        </ul>
+        <p class="muted-small">{{ timings.closed_day_label }}</p>
+      </div>
+    </article>
+
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p class="info-strong">{{ clinic.address }}</p>
+        <p class="muted-small">{{ clinic.address_note }}</p>
+        <a href="{{ clinic.maps_url }}" target="_blank" rel="noopener noreferrer" class="text-link">Open Google Maps &rarr;</a>
+      </div>
+    </article>
+
+    <article class="card info-card">
+      <div class="info-icon" aria-hidden="true">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div>
+        <h3>Enquiry (Demo)</h3>
+        <p class="info-strong">{{ clinic.phone_display }}</p>
+        <p class="muted-small">Placeholder number only.</p>
+        <a href="{{ whatsapp_enquiry_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm mt-sm">WhatsApp Enquiry</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Sample Reviews -->
+<section id="reviews" class="section-block">
+  <div class="section-head section-head-row">
+    <div>
+      <p class="eyebrow">Sample Reviews</p>
+      <h2 class="section-title">Calm visits, clearly communicated</h2>
+    </div>
+    <div class="rating-summary">
+      <span class="star-row" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <strong>{{ sample_rating.score }} / 5</strong>
+      <span class="sample-pill">{{ sample_rating.label }}</span>
+    </div>
+  </div>
+  <p class="muted-small section-note">{{ sample_rating.note }}</p>
+  <div class="reviews-grid">
+    {% for r in sample_reviews %}
+    <article class="card review-card">
+      <div class="review-top">
+        <span class="sample-pill">{{ r.label }}</span>
+        <span class="review-stars" aria-label="{{ r.rating }} out of 5 sample rating">
+          &#9733;&#9733;&#9733;&#9733;&#9733; <em>(Sample)</em>
+        </span>
+      </div>
+      <p class="review-quote">&ldquo;{{ r.quote }}&rdquo;</p>
+      <div class="review-meta">
+        <strong>{{ r.author }}</strong>
+        <span>{{ r.treatment }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Mobile Sticky Bar -->
+<div id="sticky-bar" class="sticky-bar" aria-live="polite">
+  <div class="sticky-info">
+    <strong id="sticky-service"></strong>
+    <span id="sticky-slot"></span>
+  </div>
+  <a href="#step-details" id="sticky-cta" class="btn btn-whatsapp btn-sm">Continue &rarr;</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/app.js?v=2" defer></script>
+{% endblock %}
